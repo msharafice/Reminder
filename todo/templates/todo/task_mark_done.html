@@ -1,0 +1,66 @@
+{% extends "todo/base.html" %}
+
+{% block title %}تغییر وضعیت تسک{% endblock %}
+
+{% block content %}
+
+<style>
+    /* همان استایل قبلی - فقط داخل این صفحه */
+    .confirm-container {
+        width: 50%;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+
+    .confirm-container button {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        transition: .2s;
+    }
+
+    .confirm-container button:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+    }
+
+    .confirm-container a {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .confirm-container a:hover {
+        color: #0056b3;
+    }
+</style>
+
+<div class="confirm-container">
+    <h1>تغییر وضعیت تسک</h1>
+
+    <p>
+        آیا می‌خواهید وضعیت تسک
+        "<strong>{{ object.title }}</strong>"
+        به انجام شده تغییر کند؟
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">تغییر به انجام شده</button>
+    </form>
+
+    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+</div>
+
+{% endblock %}

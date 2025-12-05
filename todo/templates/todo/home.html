@@ -1,0 +1,62 @@
+{% extends "todo/base.html" %}
+
+{% block title %}لیست تسک‌ها{% endblock %}
+
+{% block content %}
+
+<h1>📋 لیست تسک‌ها</h1>
+
+<table>
+    <thead>
+        <tr>
+            <th>عنوان</th>
+            <th>تاریخ سررسید</th>
+            <th>ساعت سررسید</th>
+            <th>انجام شده</th>
+            <th>دیرکرده</th>
+            <th>عملیات</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for task in tasks %}
+        <tr class="{% cycle 'row-blue' 'row-red' %}">
+            <td>
+                <a href="{% url 'task_detail' task.id %}">
+                    {{ task.title|title }}
+                    {% if task.done %}
+                    <i class="fa-solid fa-check status-icon"></i>
+                    {% endif %}
+                </a>
+            </td>
+
+            <td><span class="ltr">{{ task.due_date }}</span></td>
+            <td><span class="ltr">{{ task.due_time }}</span></td>
+
+            <td class="{% if task.done %}done{% endif %}">
+                {{ task.done|yesno:"بله,خیر" }}
+            </td>
+
+            <td class="{% if task.is_overdue %}overdue{% endif %}">
+                {% if task.is_overdue %}بله{% else %}خیر{% endif %}
+            </td>
+
+            <td class="action-cell">
+                {% if not task.done %}
+                <a href="{% url 'task_mark_done' task.id %}" class="mark-done-button">انجام شد</a>
+                {% else %}
+                <i class="fa-solid fa-circle-check" style="color:#424342;"></i>
+                {% endif %}
+            </td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="6" class="empty-message">هیچ تسکی ثبت نشده است.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="{% url 'task_create' %}" class="create-task-button">➕ ایجاد تسک جدید</a>
+
+{% endblock %}

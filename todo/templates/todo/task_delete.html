@@ -1,0 +1,66 @@
+{% extends "todo/base.html" %}
+
+{% block title %}حذف تسک{% endblock %}
+
+{% block content %}
+
+<style>
+    /* استایل مشابه قالب تغییر وضعیت */
+    .confirm-container {
+        width: 50%;
+        margin: 30px auto;
+        background-color: #fff;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        border-radius: 10px;
+    }
+
+    .confirm-container button {
+        padding: 10px 20px;
+        background-color: #dc3545; /* رنگ قرمز برای حذف */
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        border-radius: 6px;
+        font-size: 15px;
+        font-weight: bold;
+        transition: .2s;
+    }
+
+    .confirm-container button:hover {
+        background-color: #c82333; /* رنگ تیره‌تر هنگام هاور */
+        transform: translateY(-2px);
+    }
+
+    .confirm-container a {
+        display: inline-block;
+        margin-top: 15px;
+        text-decoration: none;
+        color: #007bff;
+        font-weight: bold;
+    }
+
+    .confirm-container a:hover {
+        color: #0056b3;
+    }
+</style>
+
+<div class="confirm-container">
+    <h1>حذف تسک</h1>
+
+    <p>
+        آیا از حذف تسک
+        "<strong>{{ object.title }}</strong>"
+        مطمئن هستید؟
+    </p>
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">حذف</button>
+    </form>
+
+    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+</div>
+
+{% endblock %}

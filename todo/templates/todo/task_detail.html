@@ -1,0 +1,83 @@
+{% extends "todo/base.html" %}
+
+{% block title %}جزئیات تسک{% endblock %}
+
+{% block content %}
+
+<style>
+/* استایل دکمه‌ها — همان ظاهر قبلی */
+a.button {
+    display: inline-block;
+    margin-top: 15px;
+    margin-right: 10px;
+    padding: 8px 15px;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+a.button.mark-done { background-color: #28a745; } /* سبز */
+a.button.edit { background-color: #007bff; }      /* آبی */
+a.button.delete { background-color: #dc3545; }    /* قرمز */
+a.button.home { background-color: #6c757d; }      /* خاکی/خنثی */
+
+a.button:hover { opacity: 0.92; transform: translateY(-1px); transition: 0.12s; }
+
+/* نگهداری ظاهر کانتِینر (همانی که می‌خواستی) */
+.detail-container {
+    width: 60%;
+    margin: 20px auto;
+    background-color: #fff;
+    padding: 20px 30px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    border-radius: 8px;
+}
+
+.done { color: green; font-weight: bold; }
+.overdue { color: #b71c1c; font-weight: bold; }
+.ltr { direction: ltr; unicode-bidi: bidi-override; }
+
+/* اگر نیاز داشتی اینجا می‌تونیم ریسپانسیو هم اضافه کنیم */
+@media (max-width: 800px) {
+    .detail-container { width: 92%; padding: 16px; }
+    a.button { display: block; margin: 12px 0; }
+}
+</style>
+
+<div class="detail-container">
+    <h1>{{ task.title|title }}</h1>
+
+    <p><strong>توضیحات:</strong> {{ task.description|default:"بدون توضیح" }}</p>
+
+    <p><strong>تاریخ سررسید:</strong>
+        <span class="ltr {% if task.is_due_and_not_done %}overdue{% endif %}">
+            {{ task.due_date }}
+        </span>
+    </p>
+
+    <p><strong>ساعت سررسید:</strong>
+        <span class="ltr">{{ task.due_time }}</span>
+    </p>
+
+    <p><strong>انجام شده:</strong>
+        <span class="{% if task.done %}done{% endif %}">
+            {% if task.done %}بله{% else %}خیر{% endif %}
+        </span>
+    </p>
+
+    <p><strong>دیرکرده:</strong>
+        <span class="{% if task.is_overdue %}overdue{% endif %}">
+            {% if task.is_overdue %}بله{% else %}خیر{% endif %}
+        </span>
+    </p>
+
+    <div style="margin-top: 20px;">
+        <a href="{% url 'task_mark_done' task.id %}" class="button mark-done">علامت‌گذاری به انجام شده</a>
+        <a href="{% url 'task_edit' task.id %}" class="button edit">ویرایش تسک</a>
+        <a href="{% url 'task_delete' task.id %}" class="button delete">حذف تسک</a>
+        <a href="{% url 'home' %}" class="button home">بازگشت به صفحه اصلی</a>
+    </div>
+</div>
+
+{% endblock %}
