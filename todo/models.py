@@ -1,12 +1,23 @@
 from django.db import models
 from datetime import datetime, date
+from django.contrib.auth.models import User
+
+
+class TaskManager(models.Manager):
+    def overdue_tasks(self):
+        today = date.today()
+        return self.filter(done=False, due_date__lt=today)
+
 
 class Task(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE,null=True,blank=True, related_name='tasks')
     title = models.CharField(max_length=200)
     description = models.TextField(blank=True, null=True)
     due_date = models.DateField()          
     due_time = models.TimeField()          
     done = models.BooleanField(default=False) 
+
+    objects = TaskManager()
 
     def __str__(self):
         return self.title
@@ -24,11 +35,17 @@ class Task(models.Model):
             return date.today() > self.due_date
         return False
 
-    
-    @classmethod
-    def overdue(cls):
-        today = date.today()  
-        return cls.objects.filter(done=False, due_date__lt=today)
+    # تمرین قبلی
+    # @classmethod
+    # def overdue(cls):
+        # today = date.today()  
+        # return cls.objects.filter(done=False, due_date__lt=today)
     def is_due_and_not_done(self):
         return (not self.done) and self.is_overdue()
 
+class Profile(models.Model):
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    phone = models.CharField(max_length=20, blank=True, null=True)
+
+    def __str__(self):
+        return self.user.username

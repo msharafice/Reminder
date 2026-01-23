@@ -38,7 +38,8 @@
             transition: all 0.3s;
         }
 
-        th, td {
+        th,
+        td {
             border: none;
             padding: 12px 18px;
         }
@@ -51,8 +52,15 @@
             letter-spacing: 1px;
         }
 
-        tr.row-blue { background-color: #42a5f5; color: #fff; }
-        tr.row-red { background-color: #e53935; color: #fff; }
+        tr.row-blue {
+            background-color: #42a5f5;
+            color: #fff;
+        }
+
+        tr.row-red {
+            background-color: #e53935;
+            color: #fff;
+        }
 
         tr:hover {
             transform: scale(1.02);
@@ -66,11 +74,24 @@
             transition: 0.2s;
         }
 
-        td a:hover { color: #ffe082; }
+        td a:hover {
+            color: #ffe082;
+        }
 
-        .done { color: #006e25b5; font-weight: bold; }
-        .overdue { color: #ff1744; font-weight: bold; }
-        .ltr { direction: ltr; unicode-bidi: bidi-override; }
+        .done {
+            color: #006e25b5;
+            font-weight: bold;
+        }
+
+        .overdue {
+            color: #ff1744;
+            font-weight: bold;
+        }
+
+        .ltr {
+            direction: ltr;
+            unicode-bidi: bidi-override;
+        }
 
         .mark-done-button {
             padding: 6px 12px;
@@ -109,7 +130,10 @@
             transform: translateY(-3px);
         }
 
-        td.action-cell { text-align: center; }
+        td.action-cell {
+            text-align: center;
+        }
+
         .empty-message {
             text-align: center;
             font-weight: bold;
@@ -118,12 +142,14 @@
             font-size: 18px;
         }
 
-        .status-icon { margin-left: 5px; }
+        .status-icon {
+            margin-left: 5px;
+        }
 
         /* --- منو بالای سایت --- */
         .navbar {
             background-color: #ffffff;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
             padding: 10px 25px;
             display: flex;
             align-items: center;
@@ -146,6 +172,22 @@
             color: #007bff;
         }
 
+
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.4);
+        }
     </style>
 </head>
 
@@ -158,10 +200,48 @@
         </div>
 
         <div class="nav-links">
-            <a href="{% url 'home' %}">لیست تسک‌ها</a>
-            <a href="{% url 'task_create' %}">ایجاد تسک</a>
+            <a href="{% url 'home' %}">
+                <i class="fa-solid fa-list"></i>
+                لیست تسک‌ها
+            </a>
+
+            <a href="{% url 'task_create' %}">
+                <i class="fa-solid fa-plus"></i>
+                ایجاد تسک
+            </a>
+
+            <a href="{% url 'overdue_tasks' %}">
+                <i class="fa-solid fa-clock"></i>
+                تسک‌های overdue
+            </a>
+
+            <a href="{% url 'users_without_tasks' %}">
+                <i class="fa-solid fa-user-slash"></i>
+                کاربران بدون تسک
+            </a>
+
+            <a href="{% url 'about' %}">
+                <i class="fa-solid fa-circle-info"></i>
+                درباره ما
+            </a>
+            <a href="{% url 'login' %}">ورود</a>
+            <a href="{% url 'logout' %}">خروج</a>
+
         </div>
+
     </div>
+
+    <!-- ✅ نمایش پیام‌ها -->
+    {% if messages %}
+    <div class="messages-wrap">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
 
     <!-- محتوای صفحات -->
     <div class="container">
@@ -170,4 +250,5 @@
     </div>
 
 </body>
+
 </html>

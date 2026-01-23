@@ -3,16 +3,57 @@
 {% block title %}درباره ما{% endblock %}
 
 {% block content %}
+<div style="
+    max-width: 700px;
+    margin: 50px auto;
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    line-height: 1.9;
+    color: #333;
+">
 
-<div class="confirm-container" style="text-align: right;">
-    <h1>درباره ما</h1>
-    <p>
-        اینجا می‌توانید توضیحاتی درباره تیم، اهداف، و مأموریت پروژه خود بنویسید.
+    <h1 style="
+        text-align: center;
+        color: #007bff;
+        margin-bottom: 25px;
+        font-size: 32px;
+    ">
+        ℹ️ درباره ما
+    </h1>
+
+    <p style="font-size: 16px;">
+        این پروژه با هدف <strong>ساده‌سازی مدیریت تسک‌ها</strong> و افزایش بهره‌وری کاربران طراحی شده است.
+        ما تلاش می‌کنیم با ارائه‌ی محیطی ساده، زیبا و کاربردی، تجربه‌ی خوبی از برنامه‌ریزی روزانه را فراهم کنیم.
     </p>
-    <p>
-        تیم ما تلاش می‌کند بهترین تجربه را برای کاربران فراهم کند و با ارائه ابزارهای کاربردی، فرآیند مدیریت تسک‌ها را ساده و سریع نماید.
+
+    <p style="font-size: 16px;">
+        این سامانه به عنوان بخشی از درس <strong>برنامه‌نویسی وب با Django</strong> توسعه داده شده
+        و قابلیت‌هایی مانند ایجاد، ویرایش، حذف و پیگیری وضعیت تسک‌ها را در اختیار کاربران قرار می‌دهد.
     </p>
-    <a href="{% url 'home' %}">بازگشت به صفحه اصلی</a>
+
+    <p style="font-size: 16px;">
+        هدف ما ارائه‌ی یک پروژه‌ی تمیز، قابل توسعه و مطابق با استانداردهای Django است
+        که بتواند پایه‌ای برای پروژه‌های بزرگ‌تر در آینده باشد.
+    </p>
+
+    <div style="text-align: center; margin-top: 30px;">
+        <a href="{% url 'home' %}" style="
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: #007bff;
+            color: #fff;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        ">
+            ⬅ بازگشت به صفحه اصلی
+        </a>
+    </div>
+
 </div>
-
 {% endblock %}
