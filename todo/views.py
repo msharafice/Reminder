@@ -3,8 +3,6 @@ from .models import Task
 from django.urls import reverse_lazy
 from django.contrib.auth.models import User
 from django.db.models import Count
-from .forms import CustomUserCreationForm
-from django.shortcuts import redirect, render
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
 
@@ -32,8 +30,8 @@ class TaskCreateView(LoginRequiredMixin,CreateView):
 
     def form_valid(self, form):
         form.instance.user = self.request.user
-        response = super().form_valid(form)   # اول ذخیره کن
-        messages.success(self.request, 'تسک با موفقیت ایجاد شد ✅')  # بعد پیام بده
+        response = super().form_valid(form)   
+        messages.success(self.request, 'تسک با موفقیت ایجاد شد ✅')  
         return response
 
 
@@ -49,7 +47,7 @@ class TaskDeleteView(LoginRequiredMixin,DeleteView):
 class TaskUpdateView(LoginRequiredMixin,UpdateView):
     model = Task
     fields = ['title', 'description', 'due_date', 'due_time', 'done']
-    template_name = 'todo/task_create.html'  # همان قالب ایجاد تسک
+    template_name = 'todo/task_create.html' 
     success_url = reverse_lazy('home')
 
     def form_valid(self, form):
@@ -59,20 +57,20 @@ class TaskUpdateView(LoginRequiredMixin,UpdateView):
 
 class TaskMarkDoneView(LoginRequiredMixin,UpdateView):
     model = Task
-    fields = ['done']  # فقط فیلد done قابل تغییر است
-    template_name = 'todo/task_mark_done.html'  # قالب جدید
+    fields = ['done']  
+    template_name = 'todo/task_mark_done.html' 
     success_url = reverse_lazy('home')
 
     def get_initial(self):
-        # وقتی ویو باز می‌شود، مقدار done را True می‌کنیم
+       
         return {'done': True}
 
     def form_valid(self, form):
-        form.instance.done = True  # حتماً done را True می‌کنیم
+        form.instance.done = True 
         messages.success(self.request, 'تسک انجام‌شده علامت‌گذاری شد ✅')
 
         return super().form_valid(form)
-    
+# tamrin3
 class UsersWithoutTasksView(ListView):
     model = User
     template_name = 'todo/users_without_tasks.html'
@@ -82,7 +80,7 @@ class UsersWithoutTasksView(ListView):
         return User.objects.annotate(
             task_count=Count('tasks')
         ).filter(task_count=0)
-    
+#......   
 
 class OverdueTaskListView(LoginRequiredMixin, ListView):
     model = Task
@@ -94,9 +92,3 @@ class OverdueTaskListView(LoginRequiredMixin, ListView):
 
 
 
-def signup_view(request):
-    form = CustomUserCreationForm(request.POST or None)
-    if request.method == 'POST' and form.is_valid():
-        form.save()
-        return redirect('login')
-    return render(request, 'todo/signup.html', {'form': form})

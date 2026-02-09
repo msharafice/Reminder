@@ -6,11 +6,10 @@
 
     <title>{% block title %}TASK APP{% endblock %}</title>
 
-    <!-- آیکون‌ها -->
+
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
     <style>
-        /* --- استایل‌های قبلی شما بدون تغییر --- */
         body {
             font-family: Tahoma, Arial, sans-serif;
             background-color: #f0f2f5;
@@ -146,7 +145,7 @@
             margin-left: 5px;
         }
 
-        /* --- منو بالای سایت --- */
+
         .navbar {
             background-color: #ffffff;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
@@ -193,7 +192,7 @@
 
 <body>
 
-    <!-- 🔵 نوار بالا (لوگوی مایکروسافت + منو) -->
+
     <div class="navbar">
         <div class="logo">
             <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Logo">
@@ -225,13 +224,20 @@
                 درباره ما
             </a>
             <a href="{% url 'login' %}">ورود</a>
-            <a href="{% url 'logout' %}">خروج</a>
+            <!-- <a href="{% url 'logout' %}">خروج</a> -->
+            <form method="post" action="{% url 'logout' %}" style="display:inline;">
+                {% csrf_token %}
+                <button type="submit"
+                    style="background:none;border:none;cursor:pointer;font-weight:bold;color:#333;margin:0 12px;font-family:inherit;">
+                    خروج
+                </button>
+            </form>
 
         </div>
 
     </div>
 
-    <!-- ✅ نمایش پیام‌ها -->
+
     {% if messages %}
     <div class="messages-wrap">
         {% for message in messages %}
@@ -243,7 +249,7 @@
     {% endif %}
 
 
-    <!-- محتوای صفحات -->
+
     <div class="container">
         {% block content %}
         {% endblock %}
